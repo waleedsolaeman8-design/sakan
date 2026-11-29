@@ -12,6 +12,7 @@ import AgentsPage from './pages/AgentsPage'
 import AgentDetailsPage from './pages/AgentDetailsPage'
 import MyInquiriesPage from './pages/MyInquiriesPage'
 import ProfilePage from './pages/ProfilePage'
+import AgentDashboardPage from './pages/AgentDashboardPage'
 function App() {
     return (
     <Routes>
@@ -46,6 +47,14 @@ function App() {
           element={
             <ProtectedRoute>
               <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+                <Route
+          path="/agent"
+          element={
+            <ProtectedRoute roles={['AGENT', 'ADMIN']}>
+              <AgentDashboardPage />
             </ProtectedRoute>
           }
         />

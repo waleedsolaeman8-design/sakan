@@ -28,6 +28,8 @@ export type Property = {
   coverImage: string
   isFeatured: boolean
   isFavorite: boolean
+  status: PropertyStatus
+  rejectionReason: string | null
   city: { id: number; nameAr: string }
 }
 export type Paginated<T> = {
@@ -114,3 +116,11 @@ export type Inquiry = {
     coverImage: string | null
   }
 }
+export type AgentStats = {
+  totalListings: number
+  totalViews: number
+  totalFavorites: number
+  totalInquiries: number
+  newInquiries: number
+}
+export type PropertyStatus = 'PENDING' | 'ACTIVE' | 'REJECTED' | 'SOLD' | 'RENTED'

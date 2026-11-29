@@ -25,3 +25,19 @@ export const ROLE_LABELS = {
   AGENT: 'وكيل عقاري',
   ADMIN: 'أدمن',
 }
+export const PROPERTY_STATUS_LABELS = {
+  PENDING: { label: 'قيد المراجعة', className: 'bg-amber-100 text-amber-800' },
+  ACTIVE: { label: 'نشط', className: 'bg-emerald-100 text-emerald-800' },
+  REJECTED: { label: 'مرفوض', className: 'bg-red-100 text-red-800' },
+  SOLD: { label: 'مباع', className: 'bg-slate-200 text-slate-700' },
+  RENTED: { label: 'مؤجّر', className: 'bg-blue-100 text-blue-800' },
+}
+
+export const STATUS_TABS = [
+  { value: '', label: 'الكل' },
+  { value: 'ACTIVE', label: 'نشط' },
+  { value: 'PENDING', label: 'قيد المراجعة' },
+  { value: 'REJECTED', label: 'مرفوض' },
+  { value: 'SOLD', label: 'مباع' },
+  { value: 'RENTED', label: 'مؤجّر' },
+]
