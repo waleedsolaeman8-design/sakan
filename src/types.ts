@@ -98,3 +98,19 @@ export type AgentDetails = Agent & {
     rented: number
   }
 }
+export type InquiryStatus = 'NEW' | 'READ' | 'REPLIED'
+
+export type Inquiry = {
+  id: number
+  name: string
+  email: string
+  phone: string
+  message: string
+  status: InquiryStatus
+  createdAt: string
+  property: {
+    id: number
+    title: string
+    coverImage: string | null
+  }
+}

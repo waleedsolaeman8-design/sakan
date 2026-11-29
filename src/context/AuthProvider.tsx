@@ -16,6 +16,13 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('user')
     setUser(null)
   }
-    return <AuthContext.Provider value={{ user, login, logout }}>{children}</AuthContext.Provider>
-    
+    function updateUser(newUser: User) {
+    localStorage.setItem('user', JSON.stringify(newUser))
+    setUser(newUser)
+  }
+      return (
+    <AuthContext.Provider value={{ user, login, logout, updateUser }}>
+      {children}
+    </AuthContext.Provider>
+  )
 }

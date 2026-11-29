@@ -15,3 +15,13 @@ export const SORT_OPTIONS = [
   { value: 'area_desc', label: 'المساحة: الأكبر أولاً' },
   { value: 'most_viewed', label: 'الأكثر مشاهدة' },
 ]
+export const INQUIRY_STATUS_LABELS = {
+  NEW: { label: 'جديد', className: 'bg-blue-100 text-blue-800' },
+  READ: { label: 'مقروء', className: 'bg-amber-100 text-amber-800' },
+  REPLIED: { label: 'تم الرد', className: 'bg-emerald-100 text-emerald-800' },
+}
+export const ROLE_LABELS = {
+  USER: 'مستخدم',
+  AGENT: 'وكيل عقاري',
+  ADMIN: 'أدمن',
+}

@@ -10,6 +10,8 @@ import FavoritesPage from './pages/FavoritesPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import AgentsPage from './pages/AgentsPage'
 import AgentDetailsPage from './pages/AgentDetailsPage'
+import MyInquiriesPage from './pages/MyInquiriesPage'
+import ProfilePage from './pages/ProfilePage'
 function App() {
     return (
     <Routes>
@@ -31,6 +33,22 @@ function App() {
         />
         <Route path="/agents" element={<AgentsPage />} />
         <Route path="/agents/:id" element={<AgentDetailsPage />} />
+                <Route
+          path="/my-inquiries"
+          element={
+            <ProtectedRoute>
+              <MyInquiriesPage />
+            </ProtectedRoute>
+          }
+        />
+                <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
       </Route>
     </Routes>
   )
