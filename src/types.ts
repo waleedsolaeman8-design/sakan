@@ -82,3 +82,19 @@ export type AuthResponse = {
   accessToken: string
   user: User
 }
+export type Agent = {
+  id: number
+  name: string
+  phone: string | null
+  avatarUrl: string | null
+  email: string
+  bio: string | null
+  listingsCount: number
+}
+export type AgentDetails = Agent & {
+  stats: {
+    active: number
+    sold: number
+    rented: number
+  }
+}

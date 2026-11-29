@@ -16,6 +16,7 @@ export default function Header(){
         <Link to="/">الرئيسية</Link>
         <Link to="/properties">العقارات</Link>
         <Link to="/agents">الوكلاء</Link>
+        {user && <Link to="/favorites">المفضلة</Link>}
       </nav>
             <div className="flex items-center gap-3">
         {user ? (

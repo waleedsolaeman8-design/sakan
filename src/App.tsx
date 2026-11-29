@@ -6,6 +6,10 @@ import PropertiesPage from './pages/PropertiesPage'
 import PropertyDetailsPage from './pages/PropertyDetailsPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
+import FavoritesPage from './pages/FavoritesPage'
+import ProtectedRoute from './components/ProtectedRoute'
+import AgentsPage from './pages/AgentsPage'
+import AgentDetailsPage from './pages/AgentDetailsPage'
 function App() {
     return (
     <Routes>
@@ -17,6 +21,16 @@ function App() {
         <Route path="/properties/:id" element={<PropertyDetailsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+                <Route
+          path="/favorites"
+          element={
+            <ProtectedRoute>
+              <FavoritesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/agents" element={<AgentsPage />} />
+        <Route path="/agents/:id" element={<AgentDetailsPage />} />
       </Route>
     </Routes>
   )
