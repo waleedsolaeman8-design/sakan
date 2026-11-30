@@ -41,3 +41,9 @@ export const STATUS_TABS = [
   { value: 'SOLD', label: 'مباع' },
   { value: 'RENTED', label: 'مؤجّر' },
 ]
+export const INQUIRY_TABS = [
+  { value: '', label: 'الكل' },
+  { value: 'NEW', label: 'جديد' },
+  { value: 'READ', label: 'مقروء' },
+  { value: 'REPLIED', label: 'تم الرد' },
+]

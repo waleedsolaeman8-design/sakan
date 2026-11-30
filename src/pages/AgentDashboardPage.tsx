@@ -47,16 +47,36 @@ export default function AgentDashboardPage() {
       deleteMutation.mutate(id)
     }
   }
+    const statusMutation = useMutation({
+    mutationFn: async (vars: { id: number; status: string }) =>
+      (await api.patch(`/properties/${vars.id}/status`, { status: vars.status })).data,
+    onSuccess: () => {
+      toast.success('تم تحديث حالة العقار')
+      queryClient.invalidateQueries({ queryKey: ['my-properties'] })
+      queryClient.invalidateQueries({ queryKey: ['agent-stats'] })
+    },
+    onError: () => {
+      toast.error('تعذّر تحديث الحالة')
+    },
+  })
   return (
     <div className="px-6 py-8 md:px-12">
             <div className="flex items-center justify-between gap-3">
         <h1 className="text-3xl font-extrabold">لوحة الوكيل</h1>
-        <Link
-          to="/agent/properties/new"
-          className="rounded-xl bg-emerald-700 px-5 py-2.5 font-bold text-white"
-        >
-          + إضافة عقار
-        </Link>
+               <div className="flex gap-2">
+          <Link
+            to="/agent/inquiries"
+            className="rounded-xl border border-emerald-700 bg-white px-5 py-2.5 font-bold text-emerald-700"
+          >
+            الاستفسارات
+          </Link>
+          <Link
+            to="/agent/properties/new"
+            className="rounded-xl bg-emerald-700 px-5 py-2.5 font-bold text-white"
+          >
+            + إضافة عقار
+          </Link>
+        </div>
       </div>
 
       {isLoading && <p className="mt-4 text-slate-500">جاري تحميل الأرقام...</p>}
@@ -144,6 +164,42 @@ export default function AgentDashboardPage() {
                       </p>
                     )}
                       <div className="mt-2 flex gap-2">
+                        <Link
+  to={`/agent/properties/${property.id}/edit`}
+  className="rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm font-bold text-slate-700"
+>
+  تعديل
+</Link>
+                        {property.status === 'ACTIVE' && (
+  <>
+    <button
+      type="button"
+      disabled={statusMutation.isPending}
+      onClick={() => statusMutation.mutate({ id: property.id, status: 'SOLD' })}
+      className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-bold text-blue-700 disabled:opacity-60"
+    >
+      تم البيع
+    </button>
+    <button
+      type="button"
+      disabled={statusMutation.isPending}
+      onClick={() => statusMutation.mutate({ id: property.id, status: 'RENTED' })}
+      className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-sm font-bold text-violet-700 disabled:opacity-60"
+    >
+      تم التأجير
+    </button>
+  </>
+)}
+{(property.status === 'SOLD' || property.status === 'RENTED') && (
+  <button
+    type="button"
+    disabled={statusMutation.isPending}
+    onClick={() => statusMutation.mutate({ id: property.id, status: 'ACTIVE' })}
+    className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-700 disabled:opacity-60"
+  >
+    إعادة التفعيل
+  </button>
+)}
                       <button
                         type="button"
                         onClick={() => handleDelete(property.id)}

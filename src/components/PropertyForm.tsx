@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { api } from '../lib/api'
 import { propertySchema, type PropertyFormValues } from '../lib/schemas'
-import type { Amenity, City, UploadResult } from '../types'
-export default function PropertyForm() {
+import type { Amenity, City, PropertyDetails, UploadResult } from '../types'
+export default function PropertyForm({ property }: { property?: PropertyDetails }) {
   const {
     register,
     handleSubmit,
@@ -16,7 +16,23 @@ export default function PropertyForm() {
     formState: { errors },
   } = useForm<PropertyFormValues>({
     resolver: zodResolver(propertySchema),
-       defaultValues: { furnished: false, amenityIds: [], images: [], bedrooms: 0, bathrooms: 0 },
+         defaultValues: property
+      ? ({
+          title: property.title,
+          description: property.description,
+          type: property.type,
+          purpose: property.purpose,
+          cityId: property.city.id,
+          neighborhood: property.neighborhood,
+          price: property.price,
+          area: property.area,
+          bedrooms: property.bedrooms,
+          bathrooms: property.bathrooms,
+          furnished: property.furnished,
+          amenityIds: property.amenities.map((a) => a.id),
+          images: property.images,
+        } as PropertyFormValues)
+      : { furnished: false, amenityIds: [], images: [], bedrooms: 0, bathrooms: 0 },
   })
   const { data: cities } = useQuery({
     queryKey: ['cities'],
@@ -73,9 +89,13 @@ export default function PropertyForm() {
   const queryClient = useQueryClient()
 
   const createMutation = useMutation({
-    mutationFn: async (values: PropertyFormValues) => (await api.post('/properties', values)).data,
+       mutationFn: async (values: PropertyFormValues) =>
+      property
+        ? (await api.patch(`/properties/${property.id}`, values)).data
+        : (await api.post('/properties', values)).data,
     onSuccess: () => {
-      toast.success('تم إرسال العقار للمراجعة')
+     toast.success(property ? 'تم حفظ التعديلات' : 'تم إرسال العقار للمراجعة')
+      queryClient.invalidateQueries({ queryKey: ['property'] })
       queryClient.invalidateQueries({ queryKey: ['my-properties'] })
       queryClient.invalidateQueries({ queryKey: ['agent-stats'] })
       navigate('/agent')
@@ -321,7 +341,7 @@ export default function PropertyForm() {
         disabled={createMutation.isPending}
         className="rounded-xl bg-emerald-700 py-3 font-extrabold text-white disabled:opacity-60"
       >
-        {createMutation.isPending ? 'جاري النشر...' : 'نشر العقار'}
+               {createMutation.isPending ? 'جاري الحفظ...' : property ? 'حفظ التعديلات' : 'نشر العقار'}
       </button>
     </form>
   )
