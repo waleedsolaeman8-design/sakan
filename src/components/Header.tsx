@@ -19,6 +19,7 @@ export default function Header(){
         {user && <Link to="/favorites">المفضلة</Link>}
        {user && <Link to="/my-inquiries">استفساراتي</Link>}
       {user?.role === 'AGENT' && <Link to="/agent">لوحتي</Link>}
+      {user?.role === 'ADMIN' && <Link to="/admin">لوحة الأدمن</Link>}
       </nav>
             <div className="flex items-center gap-3">
         {user ? (

@@ -130,3 +130,21 @@ export type UploadResult = {
   size: number
   mimeType: string
 }
+export type AdminStats = {
+  users: { total: number; active: number; inactive: number; newLast30Days: number }
+  properties: {
+    total: number
+    pendingReview: number
+    featured: number
+    totalViews: number
+    byStatus: Record<string, number>
+    byType: Record<string, number>
+  }
+  inquiries: { total: number }
+  topCities: { id: number; nameAr: string; count: number }[]
+  listingsPerMonth: { month: string; count: number }[]
+}
+export type AdminUser = User & {
+  isActive: boolean
+  createdAt: string
+}

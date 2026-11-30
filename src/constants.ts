@@ -47,3 +47,9 @@ export const INQUIRY_TABS = [
   { value: 'READ', label: 'مقروء' },
   { value: 'REPLIED', label: 'تم الرد' },
 ]
+export const ROLE_OPTIONS = [
+  { value: '', label: 'كل الأدوار' },
+  { value: 'USER', label: 'مستخدم' },
+  { value: 'AGENT', label: 'وكيل' },
+  { value: 'ADMIN', label: 'أدمن' },
+]
