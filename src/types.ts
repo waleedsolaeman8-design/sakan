@@ -124,3 +124,9 @@ export type AgentStats = {
   newInquiries: number
 }
 export type PropertyStatus = 'PENDING' | 'ACTIVE' | 'REJECTED' | 'SOLD' | 'RENTED'
+export type UploadResult = {
+  url: string
+  key: string
+  size: number
+  mimeType: string
+}

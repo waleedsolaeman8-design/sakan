@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -27,9 +28,36 @@ export default function AgentDashboardPage() {
         })
       ).data,
   })
+    const queryClient = useQueryClient()
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: number) => (await api.delete(`/properties/${id}`)).data,
+    onSuccess: () => {
+      toast.success('تم حذف العقار')
+      queryClient.invalidateQueries({ queryKey: ['my-properties'] })
+      queryClient.invalidateQueries({ queryKey: ['agent-stats'] })
+    },
+    onError: () => {
+      toast.error('تعذّر حذف العقار، حاول مرة أخرى')
+    },
+  })
+
+  function handleDelete(id: number) {
+    if (window.confirm('هل أنت متأكد من حذف هذا العقار؟')) {
+      deleteMutation.mutate(id)
+    }
+  }
   return (
     <div className="px-6 py-8 md:px-12">
-      <h1 className="text-3xl font-extrabold">لوحة الوكيل</h1>
+            <div className="flex items-center justify-between gap-3">
+        <h1 className="text-3xl font-extrabold">لوحة الوكيل</h1>
+        <Link
+          to="/agent/properties/new"
+          className="rounded-xl bg-emerald-700 px-5 py-2.5 font-bold text-white"
+        >
+          + إضافة عقار
+        </Link>
+      </div>
 
       {isLoading && <p className="mt-4 text-slate-500">جاري تحميل الأرقام...</p>}
       {isError && <p className="mt-4 text-red-600">تعذّر تحميل الأرقام.</p>}
@@ -115,6 +143,16 @@ export default function AgentDashboardPage() {
                         سبب الرفض: {property.rejectionReason}
                       </p>
                     )}
+                      <div className="mt-2 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(property.id)}
+                        disabled={deleteMutation.isPending}
+                        className="rounded-lg border border-red-300 px-3 py-1.5 text-sm font-bold text-red-700 disabled:opacity-60"
+                      >
+                          حذف
+                      </button>
+                    </div>
                   </div>
                 </article>
               )
