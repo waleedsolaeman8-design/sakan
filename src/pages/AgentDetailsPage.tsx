@@ -5,7 +5,9 @@ import { api } from '../lib/api'
 import PropertyCard from '../components/PropertyCard'
 import Pagination from '../components/Pagination'
 import type { AgentDetails, Paginated, Property } from '../types'
+import { usePageTitle } from '../hooks/usePageTitle'
 export default function AgentDetailsPage() {
+    usePageTitle('تفاصيل الوكيل')
   const { id } = useParams()
   const [page, setPage] = useState(1)
   const {

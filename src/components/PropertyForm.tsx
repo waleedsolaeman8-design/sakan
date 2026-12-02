@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { api } from '../lib/api'
 import { propertySchema, type PropertyFormValues } from '../lib/schemas'
 import type { Amenity, City, PropertyDetails, UploadResult } from '../types'
+
 export default function PropertyForm({ property }: { property?: PropertyDetails }) {
   const {
     register,
@@ -16,7 +17,7 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
     formState: { errors },
   } = useForm<PropertyFormValues>({
     resolver: zodResolver(propertySchema),
-         defaultValues: property
+    defaultValues: property
       ? ({
           title: property.title,
           description: property.description,
@@ -34,16 +35,18 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
         } as PropertyFormValues)
       : { furnished: false, amenityIds: [], images: [], bedrooms: 0, bathrooms: 0 },
   })
+
   const { data: cities } = useQuery({
     queryKey: ['cities'],
     queryFn: async () => (await api.get<City[]>('/cities')).data,
   })
-    const { data: amenities } = useQuery({
+  const { data: amenities } = useQuery({
     queryKey: ['amenities'],
     queryFn: async () => (await api.get<Amenity[]>('/amenities')).data,
   })
 
   const selectedAmenityIds = watch('amenityIds')
+  const isLand = watch('type') === 'LAND'
 
   function toggleAmenity(id: number) {
     const next = selectedAmenityIds.includes(id)
@@ -51,7 +54,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
       : [...selectedAmenityIds, id]
     setValue('amenityIds', next)
   }
-    const images = watch('images')
+
+  const images = watch('images')
 
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
@@ -85,28 +89,31 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
       { shouldValidate: true },
     )
   }
-    const navigate = useNavigate()
+
+  const navigate = useNavigate()
   const queryClient = useQueryClient()
 
   const createMutation = useMutation({
-       mutationFn: async (values: PropertyFormValues) =>
+    mutationFn: async (values: PropertyFormValues) =>
       property
         ? (await api.patch(`/properties/${property.id}`, values)).data
         : (await api.post('/properties', values)).data,
     onSuccess: () => {
-     toast.success(property ? 'تم حفظ التعديلات' : 'تم إرسال العقار للمراجعة')
+      toast.success(property ? 'تم حفظ التعديلات' : 'تم إرسال العقار للمراجعة')
       queryClient.invalidateQueries({ queryKey: ['property'] })
       queryClient.invalidateQueries({ queryKey: ['my-properties'] })
       queryClient.invalidateQueries({ queryKey: ['agent-stats'] })
       navigate('/agent')
     },
     onError: () => {
-      toast.error('تعذّر إضافة العقار، تأكد من البيانات وحاول مرة أخرى')
+      toast.error('تعذّر حفظ العقار، تأكد من البيانات وحاول مرة أخرى')
     },
   })
+
   function onSubmit(values: PropertyFormValues) {
-       createMutation.mutate(values)
+    createMutation.mutate(isLand ? { ...values, bedrooms: 0, bathrooms: 0 } : values)
   }
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
       <div>
@@ -121,6 +128,7 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
         />
         {errors.title && <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>}
       </div>
+
       <div>
         <label htmlFor="description" className="mb-1.5 block text-sm font-bold">
           الوصف
@@ -135,7 +143,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
           <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
         )}
       </div>
-            <div>
+
+      <div>
         <label htmlFor="neighborhood" className="mb-1.5 block text-sm font-bold">
           الحي / المنطقة
         </label>
@@ -150,7 +159,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
           <p className="mt-1 text-sm text-red-600">{errors.neighborhood.message}</p>
         )}
       </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="type" className="mb-1.5 block text-sm font-bold">
             نوع العقار
@@ -189,7 +199,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
           )}
         </div>
       </div>
-            <div>
+
+      <div>
         <label htmlFor="cityId" className="mb-1.5 block text-sm font-bold">
           المدينة
         </label>
@@ -207,7 +218,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
         </select>
         {errors.cityId && <p className="mt-1 text-sm text-red-600">{errors.cityId.message}</p>}
       </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="price" className="mb-1.5 block text-sm font-bold">
             السعر (د.أ)
@@ -238,42 +250,46 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
           {errors.area && <p className="mt-1 text-sm text-red-600">{errors.area.message}</p>}
         </div>
       </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="bedrooms" className="mb-1.5 block text-sm font-bold">
-            غرف النوم
-          </label>
-          <input
-            id="bedrooms"
-            type="number"
-            min={0}
-            dir="ltr"
-            {...register('bedrooms', { valueAsNumber: true })}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-3 outline-none focus:border-emerald-700"
-          />
-          {errors.bedrooms && (
-            <p className="mt-1 text-sm text-red-600">{errors.bedrooms.message}</p>
-          )}
-        </div>
 
-        <div>
-          <label htmlFor="bathrooms" className="mb-1.5 block text-sm font-bold">
-            الحمامات
-          </label>
-          <input
-            id="bathrooms"
-            type="number"
-            min={0}
-            dir="ltr"
-            {...register('bathrooms', { valueAsNumber: true })}
-            className="w-full rounded-xl border border-slate-300 px-3.5 py-3 outline-none focus:border-emerald-700"
-          />
-          {errors.bathrooms && (
-            <p className="mt-1 text-sm text-red-600">{errors.bathrooms.message}</p>
-          )}
+      {!isLand && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="bedrooms" className="mb-1.5 block text-sm font-bold">
+              غرف النوم
+            </label>
+            <input
+              id="bedrooms"
+              type="number"
+              min={0}
+              dir="ltr"
+              {...register('bedrooms', { valueAsNumber: true })}
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-3 outline-none focus:border-emerald-700"
+            />
+            {errors.bedrooms && (
+              <p className="mt-1 text-sm text-red-600">{errors.bedrooms.message}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="bathrooms" className="mb-1.5 block text-sm font-bold">
+              الحمامات
+            </label>
+            <input
+              id="bathrooms"
+              type="number"
+              min={0}
+              dir="ltr"
+              {...register('bathrooms', { valueAsNumber: true })}
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-3 outline-none focus:border-emerald-700"
+            />
+            {errors.bathrooms && (
+              <p className="mt-1 text-sm text-red-600">{errors.bathrooms.message}</p>
+            )}
+          </div>
         </div>
-      </div>
-            <label className="flex items-center gap-3 text-sm font-bold">
+      )}
+
+      <label className="flex items-center gap-3 text-sm font-bold">
         <input
           type="checkbox"
           {...register('furnished')}
@@ -281,7 +297,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
         />
         العقار مفروش
       </label>
-            <div>
+
+      <div>
         <p className="mb-1.5 text-sm font-bold">المرافق</p>
         <div className="flex flex-wrap gap-2">
           {amenities?.map((amenity) => {
@@ -303,7 +320,8 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
           })}
         </div>
       </div>
-            <div>
+
+      <div>
         <p className="mb-1.5 text-sm font-bold">الصور (أول صورة هي الغلاف)</p>
         <div className="flex flex-wrap gap-3">
           {images.map((url) => (
@@ -336,12 +354,13 @@ export default function PropertyForm({ property }: { property?: PropertyDetails 
         </div>
         {errors.images && <p className="mt-1 text-sm text-red-600">{errors.images.message}</p>}
       </div>
-            <button
+
+      <button
         type="submit"
         disabled={createMutation.isPending}
         className="rounded-xl bg-emerald-700 py-3 font-extrabold text-white disabled:opacity-60"
       >
-               {createMutation.isPending ? 'جاري الحفظ...' : property ? 'حفظ التعديلات' : 'نشر العقار'}
+        {createMutation.isPending ? 'جاري الحفظ...' : property ? 'حفظ التعديلات' : 'نشر العقار'}
       </button>
     </form>
   )

@@ -11,8 +11,10 @@ import {
   type ProfileFormValues,
   type PasswordFormValues,
 } from '../lib/schemas'
+import { usePageTitle } from '../hooks/usePageTitle'
 import type { User } from '../types'
 export default function ProfilePage() {
+    usePageTitle('الملف الشخصي')
     const { user, updateUser } = useAuth()
 
   const {

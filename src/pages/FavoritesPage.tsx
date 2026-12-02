@@ -4,9 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import PropertyCard from '../components/PropertyCard'
 import Pagination from '../components/Pagination'
+import { usePageTitle } from '../hooks/usePageTitle'
 import type { Paginated, Property } from '../types'
 
 export default function FavoritesPage() {
+    usePageTitle('المفضلة')
   const [page, setPage] = useState(1)
 
   const { data, isLoading, isError } = useQuery({

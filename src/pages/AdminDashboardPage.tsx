@@ -4,6 +4,7 @@ import AdminReview from '../components/AdminReview'
 import AdminProperties from '../components/AdminProperties'
 import AdminUsers from '../components/AdminUsers'
 import AdminInquiries from '../components/AdminInquiries'
+import { usePageTitle } from '../hooks/usePageTitle'
 const ADMIN_TABS = [
   { value: 'overview', label: 'نظرة عامة' },
   { value: 'review', label: 'المراجعة' },
@@ -12,6 +13,7 @@ const ADMIN_TABS = [
   { value: 'inquiries', label: 'الاستفسارات' },
 ]
 export default function AdminDashboardPage() {
+    usePageTitle('لوحة الأدمن')
   const [tab, setTab] = useState('overview')
 
   return (

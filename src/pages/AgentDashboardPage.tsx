@@ -6,8 +6,9 @@ import { api } from '../lib/api'
 import Pagination from '../components/Pagination'
 import { PROPERTY_STATUS_LABELS, STATUS_TABS } from '../constants'
 import type { AgentStats, Paginated, Property } from '../types'
-
+import { usePageTitle } from '../hooks/usePageTitle'
 export default function AgentDashboardPage() {
+    usePageTitle('لوحة الوكيل')
   const {
     data: stats,
     isLoading,

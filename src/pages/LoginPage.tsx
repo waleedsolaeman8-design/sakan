@@ -6,9 +6,11 @@ import type { AuthResponse } from '../types'
 import useAuth from '../hooks/useAuth'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { loginSchema, type LoginFormValues } from '../lib/schemas'
-
+import { homeFor } from '../lib/routes'
 export default function LoginPage() {
+    usePageTitle('تسجيل الدخول')
       const {
     register,
     handleSubmit,
@@ -18,14 +20,14 @@ export default function LoginPage() {
   })
     const navigate = useNavigate()
       const { login } = useAuth()
-
+  
   const mutation = useMutation({
     mutationFn: async (values: LoginFormValues) =>
       (await api.post<AuthResponse>('/auth/login', values)).data,
     onSuccess: (data) => {
       login(data.accessToken, data.user)
       toast.success(`أهلاً ${data.user.name}`)
-      navigate('/')
+            navigate(homeFor(data.user.role))
     },
     onError: () => {
       toast.error('البريد الإلكتروني أو كلمة المرور غير صحيحة')

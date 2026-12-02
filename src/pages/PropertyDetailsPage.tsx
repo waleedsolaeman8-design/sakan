@@ -5,7 +5,7 @@ import { api } from '../lib/api'
 import type { Property, PropertyDetails } from '../types'
 import InquiryForm from '../components/InquiryForm'
 import PropertyCard from '../components/PropertyCard'
-
+import { usePageTitle } from '../hooks/usePageTitle'
 export default function PropertyDetailsPage() {
   const { id } = useParams()
   const [selectedImage, setSelectedImage] = useState(0)
@@ -22,7 +22,9 @@ export default function PropertyDetailsPage() {
   const { data: similar } = useQuery({
     queryKey: ['similar', id],
     queryFn: async () => (await api.get<Property[]>(`/properties/${id}/similar`)).data,
+    
   })
+    usePageTitle(property?.title ?? 'تفاصيل العقار')
 
   return (
     <div className="px-6 py-8 md:px-12">

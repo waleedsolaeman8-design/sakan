@@ -5,8 +5,9 @@ import { api } from '../lib/api'
 import Pagination from '../components/Pagination'
 import { INQUIRY_STATUS_LABELS, INQUIRY_TABS } from '../constants'
 import type { Inquiry, Paginated } from '../types'
-
+import { usePageTitle } from '../hooks/usePageTitle'
 export default function AgentInquiriesPage() {
+    usePageTitle('استفسارات عقاراتي')
   const [status, setStatus] = useState('')
   const [page, setPage] = useState(1)
 

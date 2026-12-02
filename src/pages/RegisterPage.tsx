@@ -6,8 +6,11 @@ import useAuth from '../hooks/useAuth'
 import type { AuthResponse } from '../types'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { registerSchema, type RegisterFormValues } from '../lib/schemas'
+import { homeFor } from '../lib/routes'
 export default function RegisterPage() {
+    usePageTitle('إنشاء حساب')
       const {
     register,
     handleSubmit,
@@ -25,7 +28,7 @@ export default function RegisterPage() {
     onSuccess: (data) => {
       login(data.accessToken, data.user)
       toast.success(`أهلاً ${data.user.name}، تم إنشاء حسابك`)
-      navigate('/')
+            navigate(homeFor(data.user.role))
     },
     onError: () => {
       toast.error('تعذّر إنشاء الحساب (ربما البريد مستخدم مسبقاً)')

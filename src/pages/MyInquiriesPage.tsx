@@ -4,9 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import Pagination from '../components/Pagination'
 import { INQUIRY_STATUS_LABELS } from '../constants'
+import { usePageTitle } from '../hooks/usePageTitle'
 import type { Inquiry, Paginated } from '../types'
 
 export default function MyInquiriesPage() {
+    usePageTitle('استفساراتي')
   const [page, setPage] = useState(1)
 
   const { data, isLoading, isError } = useQuery({

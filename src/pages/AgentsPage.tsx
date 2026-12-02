@@ -4,7 +4,9 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import Pagination from '../components/Pagination'
 import type { Agent, Paginated } from '../types'
+import { usePageTitle } from '../hooks/usePageTitle'
 export default function AgentsPage() {
+    usePageTitle('الوكلاء')
   const [search, setSearch] = useState('')
     const [page, setPage] = useState(1)
 
